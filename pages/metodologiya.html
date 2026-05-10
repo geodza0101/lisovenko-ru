@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<title>Методология | Доктор Лисовенко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root { --black:#0a0a0a; --white:#ffffff; --green:#1B5E3B; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--white);background:var(--black);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);}
+nav .inner{max-width:1080px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;}
+nav a{color:var(--white);text-decoration:none;font-size:13px;font-weight:500;opacity:0.5;transition:opacity 0.2s;}
+nav a:hover{opacity:1;}
+.nav-btn{opacity:1!important;background:var(--green);color:var(--white)!important;padding:6px 16px;border-radius:980px;font-size:13px;}
+
+/* HERO */
+.page-hero{padding:140px 0 80px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.06);}
+.page-hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1.08;margin-bottom:16px;}
+.page-hero .sub{font-size:17px;opacity:0.4;max-width:500px;margin:0 auto;line-height:1.5;}
+.back-link{font-size:13px;color:var(--green);text-decoration:none;font-weight:500;transition:opacity 0.2s;}
+.back-link:hover{opacity:0.7;}
+
+/* CONTENT */
+.content-wrap{max-width:680px;margin:0 auto;padding:64px 24px 80px;}
+.content h2{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:56px 0 20px;color:var(--white);}
+.content h2:first-child{margin-top:0;}
+.content h3{font-size:19px;font-weight:600;margin:40px 0 12px;color:var(--white);}
+.content p{font-size:17px;line-height:1.7;margin-bottom:16px;color:rgba(255,255,255,0.6);}
+.content p a{color:var(--green);text-decoration:none;font-weight:500;}
+.content p a:hover{text-decoration:underline;}
+.content strong{color:var(--white);font-weight:600;}
+.content ul{margin:0 0 20px 0;list-style:none;}
+.content li{font-size:17px;line-height:1.7;margin-bottom:8px;color:rgba(255,255,255,0.6);padding-left:20px;position:relative;}
+.content li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+.content blockquote{border-left:2px solid var(--green);padding:16px 0 16px 24px;margin:32px 0;}
+.content blockquote p{font-style:italic;color:rgba(255,255,255,0.5);margin:0;}
+
+/* HIGHLIGHT BOX */
+.highlight{background:rgba(27,94,59,0.08);border:1px solid rgba(27,94,59,0.15);border-radius:16px;padding:32px;margin:32px 0;}
+.highlight p{color:rgba(255,255,255,0.7);margin-bottom:8px;}
+.highlight p:last-child{margin-bottom:0;}
+
+/* DIVIDER */
+.divider{width:40px;height:2px;background:rgba(255,255,255,0.1);margin:48px 0;}
+
+/* CTA BAR */
+.cta-bar{border-top:1px solid rgba(255,255,255,0.06);padding:40px 24px;}
+.cta-inner{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+.cta-title{font-size:17px;font-weight:600;margin-bottom:4px;}
+.cta-sub{font-size:13px;opacity:0.4;}
+.cta-btn{background:var(--green);color:var(--white);padding:10px 24px;border-radius:980px;text-decoration:none;font-size:15px;font-weight:600;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+/* FOOTER */
+footer{padding:32px 24px;border-top:1px solid rgba(255,255,255,0.06);}
+footer .inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer p{font-size:13px;color:rgba(255,255,255,0.3);}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.r.v{opacity:1;transform:none;}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--green);width:0%;z-index:200;}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-hero { padding: 100px 16px 50px; }
+  .page-hero h1 { font-size: clamp(22px, 5vw, 32px); }
+  .content-wrap { padding: 32px 16px 60px; }
+  .content-wrap h2 { font-size: 20px; margin: 32px 0 12px; }
+  .content-wrap h3 { font-size: 17px; }
+  .content-wrap p, .content-wrap li { font-size: 15px; }
+  .cta-inner { flex-direction: column; gap: 16px; text-align: center; }
+  .cta-btn { width: 100%; text-align: center; display: block; }
+  nav { padding: 0 16px; }
+}
+@media (max-width: 480px) {
+  .page-hero { padding: 90px 16px 40px; }
+  .content-wrap { padding: 24px 16px 48px; }
+  .back-link { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="sp"></div>
+<nav>
+  <div class="inner">
+    <a href="../index.html" style="font-weight:700;font-size:15px;opacity:1;">Др. Лисовенко</a>
+    <a href="../index.html#contacts" class="nav-btn">Записаться</a>
+  </div>
+</nav>
+<div class="page-hero">
+  <div style="max-width:680px;margin:0 auto;padding:0 24px;">
+    <a href="../index.html" class="back-link r">&larr; На главную</a>
+    <h1 class="r" style="margin-top:32px;">Методология</h1>
+    <p class="sub r">Системная реконструктивная медицина.&nbsp;Примеры&nbsp;излечения.</p>
+  </div>
+</div>
+<div class="content-wrap content r">
+
+  <h2>Здоровье&nbsp;&mdash; ваша главная машина</h2>
+
+  <p>Вопросы сохранения здоровья становятся всё более актуальными. У&nbsp;современного человека его остаётся всё меньше. Понятие здоровья неразрывно связано с&nbsp;экологией, и&nbsp;юмористы справедливо шутят: <em>&laquo;Экология&nbsp;&mdash; это то, что осталось от&nbsp;природы&raquo;</em>. От&nbsp;здоровья у&nbsp;большинства из&nbsp;нас тоже остались лишь воспоминания.</p>
+
+  <blockquote>
+    <p>Здоровье&nbsp;&mdash; это &laquo;машина&raquo;, на&nbsp;которой мы&nbsp;едем по&nbsp;жизни. Хорошее здоровье&nbsp;&mdash; мчимся, как Мерседес. Плохое&nbsp;&mdash; тащимся, как черепаха. Качество и&nbsp;количество здоровья определяет качество и&nbsp;количество жизни.</p>
+  </blockquote>
+
+  <p>Одни черпают возможности жизни &laquo;полной ложкой&raquo;, другие&nbsp;же ждут не&nbsp;дождутся&nbsp;&mdash; когда всё это кончится. От&nbsp;чего зависит здоровье? Как отремонтировать эту прохудившуюся &laquo;машину&raquo;?</p>
+
+  <hr>
+
+  <h2>Проблема современной медицины</h2>
+
+  <p>Подавляющее большинство людей твёрдо уверены: здоровье можно купить в&nbsp;аптеке или бесплатно получить в&nbsp;государственном учреждении. О&nbsp;частной медицине они знают, что это &laquo;развод на&nbsp;деньги&raquo;. И, в&nbsp;значительной мере, они&nbsp;правы.</p>
+
+  <p>В&nbsp;большинстве частных клиник трудятся те&nbsp;же врачи, применяются те&nbsp;же методы. Здесь &laquo;покрасивше&raquo;, хорошо пахнет, нет очередей и&nbsp;грубости&nbsp;&mdash; но&nbsp;результат лечения почти такой&nbsp;же. Качество помощи обеспечивается внешним лоском и&nbsp;более дорогими медикаментами&nbsp;&mdash; <strong>антибиотиками, гормонами, спазмолитиками</strong> и&nbsp;другими синтетическими препаратами.</p>
+
+  <div class="highlight">
+    <p><strong>Важно понимать:</strong> накапливаясь в&nbsp;организме, синтетические препараты могут становиться причиной развития аллергии, гипертонии, диабета, желче-&nbsp;и&nbsp;мочекаменной болезни, онкозаболеваний. Наш организм&nbsp;&mdash; не&nbsp;химическая лаборатория.</p>
+    <p>Применение синтетики оправдано только для <strong>экстренной помощи</strong>&nbsp;&mdash; снятие боли, купирование приступа, реанимация, операции.</p>
+  </div>
+
+  <hr>
+
+  <h2>Альтернатива: реконструктивная медицина</h2>
+
+  <p>Какова альтернатива? <strong>Системная реконструктивная (восстановительная) медицина</strong>. Она основана на&nbsp;опыте мировой народной медицины, применяющей натуральные, <strong>проверенные веками</strong> высокоэффективные средства и&nbsp;методы.</p>
+
+  <p>Благодаря универсальному системному подходу методология позволяет применять строго индивидуально средства и&nbsp;методы <strong>в&nbsp;определённой последовательности</strong>. Это универсальный алгоритм правильного использования всего мирового натуропатического опыта&nbsp;&mdash; гарантированно безвредного&nbsp;&mdash; для излечения от&nbsp;самых тяжёлых форм заболеваний.</p>
+
+  <blockquote>
+    <p>Автор методологии&nbsp;&mdash; доктор реконструктивной медицины, академик Международной Академии натуропатии Лисовенко Игорь Евгеньевич.</p>
+  </blockquote>
+
+  <hr>
+
+  <h2>Диагностика &laquo;Орион&raquo;</h2>
+
+  <p>Методология включает магнито-резонансную диагностику <strong>&laquo;Орион&raquo;</strong>. Она основана на&nbsp;получении частотных показателей подкорковых образований головного мозга, которые с&nbsp;<strong>92% достоверностью</strong> свидетельствуют о&nbsp;наличии определённых возбудителей заболеваний.</p>
+
+  <div class="highlight">
+    <p><strong>Возможности аппарата &laquo;Орион&raquo;:</strong></p>
+    <p>Абсолютно безвреден. Выявляет заболевание не&nbsp;только в&nbsp;острой и&nbsp;хронической стадиях, но&nbsp;и&nbsp;в&nbsp;<strong>доклинической (бессимптомной)</strong> стадии&nbsp;&mdash; за&nbsp;2&ndash;3&nbsp;года до&nbsp;проявлений болезни.</p>
+    <p>Заменяет <strong>50&nbsp;видов</strong> клинических, лабораторных, бактериологических и&nbsp;аппаратных обследований, обычно проводимых в&nbsp;течение нескольких недель. Обследование на&nbsp;&laquo;Орионе&raquo; занимает <strong>30&nbsp;минут</strong>.</p>
+  </div>
+
+  <h3>Что позволяет &laquo;Орион&raquo;</h3>
+
+  <ul>
+    <li>Анализ крови <strong>без её забора</strong></li>
+    <li>Качественная оценка ферментов, гормонов, микроэлементов, гемоглобина</li>
+    <li>Магнито-резонансная терапия</li>
+    <li>Индивидуальный подбор лечебных препаратов и&nbsp;их точной дозировки</li>
+  </ul>
+
+  <h3>Дополнительные методы диагностики</h3>
+
+  <p>Помимо &laquo;Ориона&raquo;, доктор Лисовенко&nbsp;И.Е. проводит <strong>пульсо-карма</strong>, <strong>психосоматическую</strong> и&nbsp;<strong>иридодиагностику</strong>, учитывает данные натального и&nbsp;медицинского гороскопа, хромоквалитарного тестирования, лунного календаря и&nbsp;др.</p>
+
+  <hr>
+
+  <h2>Методы лечения</h2>
+
+  <p>После системной диагностики индивидуально подбираются натуральные средства и&nbsp;методы:</p>
+
+  <ul>
+    <li>Фитотерапевтические сборы, натуропатические и&nbsp;аюрведические препараты</li>
+    <li>Средства Аура-Сомы</li>
+    <li>Очистительные мероприятия, дыхательные упражнения, ребёфинг</li>
+    <li>Квалитофитнес и&nbsp;различные тренажёры</li>
+    <li><strong>7&nbsp;видов</strong> лечебно-оздоровительного массажа</li>
+    <li>Оригинальная методология мануальной терапии</li>
+    <li>Биоэнергоинформотерапия и&nbsp;психотерапия</li>
+    <li>Лечебная косметология</li>
+  </ul>
+
+  <hr>
+
+  <h2>Результаты: 30&nbsp;лет практики</h2>
+
+  <div class="highlight">
+    <p><strong>Тысячи</strong> излеченных пациентов с&nbsp;язвенной болезнью, вирусным гепатитом, моче-&nbsp;и&nbsp;желчекаменной болезнью, циррозом печени, гипертонией.</p>
+    <p><strong>29&nbsp;пациентов</strong> избавились от&nbsp;онкологических заболеваний 2&ndash;4&nbsp;стадии.</p>
+    <p><strong>Более 700&nbsp;пациентов</strong> избавились от&nbsp;неинсулинозависимой формы сахарного диабета.</p>
+    <p><strong>26&nbsp;пациентов</strong> полностью отказались от&nbsp;инсулина&nbsp;&mdash; показатели сахара в&nbsp;крови пришли в&nbsp;норму.</p>
+    <p>В&nbsp;число благодарных пациентов входят <strong>народный артист Лев Лещенко</strong>, академики Моисеев, Климов, Волченко.</p>
+  </div>
+
+  <hr>
+
+  <h2>Клинические случаи</h2>
+
+  <h3>Случай 1. Три грыжи, диабет, гипертония</h3>
+
+  <p><strong>Пациент Н., 73&nbsp;года.</strong> В&nbsp;течение трёх недель мог лежать только на&nbsp;животе, не&nbsp;мог сходить даже в&nbsp;туалет из-за трёх спинномозговых грыж. Диагностированы гипертоническая болезнь и&nbsp;сахарный диабет. Ежедневно получал <strong>56&nbsp;единиц инсулина</strong>, показатель сахара&nbsp;&mdash; 18&ndash;23&nbsp;ммоль/л.</p>
+
+  <div class="highlight">
+    <p><strong>Результаты лечения:</strong></p>
+    <p>Через <strong>3&nbsp;дня</strong>&nbsp;&mdash; начал самостоятельно вставать с&nbsp;постели.</p>
+    <p>Через <strong>2&nbsp;недели</strong>&nbsp;&mdash; выходит на&nbsp;улицу, боли прекратились.</p>
+    <p>Через <strong>3&nbsp;месяца</strong>&nbsp;&mdash; поехал на&nbsp;дачу и&nbsp;проработал 5&nbsp;месяцев на&nbsp;участке.</p>
+    <p>Через <strong>год</strong>&nbsp;&mdash; давление и&nbsp;сахар в&nbsp;норме. Инсулин и&nbsp;все препараты отменены.</p>
+    <p><strong>Ремиссия: 7&nbsp;лет.</strong> Продолжает работать на&nbsp;даче и&nbsp;собирает рекордные урожаи.</p>
+  </div>
+
+  <h3>Случай 2. Мигрень 15&nbsp;лет</h3>
+
+  <p><strong>Пациентка, 45&nbsp;лет.</strong> Сильнейшие головные боли на&nbsp;протяжении 15&nbsp;лет. Боли заставили отказаться от&nbsp;работы. Также беспокоили поясничные боли, тяжесть в&nbsp;правом подреберье, нервозность, бессонница.</p>
+
+  <p>При обследовании выявлен целый ряд хронических заболеваний: тонзиллит, диффузный зоб&nbsp;II&nbsp;стадии, бронхит, лямблиозный гастрит, холецистит, гепатит, желче-&nbsp;и&nbsp;мочекаменная болезнь, пиелонефрит, панкреатит, полипозный колит, паразитарные инвазии, остеохондроз, склероз сосудов мозга.</p>
+
+  <p>Большинство нарушений достигли лишь 30&ndash;65% развития. Благодаря вегетарианскому питанию, натуропатическим рецептам и&nbsp;лечебной физкультуре удалось устранить основные нарушения. <strong>После серии очисток печени и&nbsp;почек от&nbsp;конкрементов головные боли полностью прекратились.</strong></p>
+
+  <h3>Случай 3. Поясничные боли&nbsp;&mdash; профессор математики</h3>
+
+  <p><strong>Пациент, 45&nbsp;лет, профессор математики.</strong> Острый приступ поясничных болей&nbsp;&mdash; не&nbsp;мог повернуться на&nbsp;бок. При детальном обследовании выявлена желче-&nbsp;и&nbsp;мочекаменная болезнь.</p>
+
+  <p>После приёма тёплого отвара шиповника и&nbsp;лимонного сока, глубокого массажа живота и&nbsp;мануальной терапии пациент смог встать с&nbsp;постели. Разгрузочная диета, приём соков, отвары лекарственных растений, очистка кишечника, печени и&nbsp;почек&nbsp;&mdash; и&nbsp;через несколько дней <strong>профессор в&nbsp;бравом виде появился на&nbsp;кафедре</strong>.</p>
+
+  <blockquote>
+    <p>Этот случай подтверждает прямую зависимость болевого корешкового синдрома от&nbsp;патологии внутренних органов.</p>
+  </blockquote>
+
+  <h3>Случай 4. Головные боли и&nbsp;скрытые паразиты</h3>
+
+  <p><strong>Пациентка, 56&nbsp;лет.</strong> Сильнейшие головные боли в&nbsp;правой теменной области&nbsp;&mdash; в&nbsp;период обострения не&nbsp;снимались обезболивающими.</p>
+
+  <p>Помимо хронического ларингита, гипотиреоза, желче-&nbsp;и&nbsp;мочекаменной болезни были выявлены паразиты&nbsp;&mdash; хотя за&nbsp;15&nbsp;лет ежеквартальные анализы <strong>ни&nbsp;разу</strong> не&nbsp;показали их&nbsp;наличия.</p>
+
+  <div class="highlight">
+    <p>После первого двухмесячного курса из&nbsp;организма пациентки вышло около <strong>500&nbsp;г&nbsp;камней</strong> (некоторые до&nbsp;3&nbsp;см в&nbsp;диаметре), значительное количество чёрной желчи, солей, слизи. Всё подтверждено лабораторными исследованиями.</p>
+    <p>После второй очистки камней вышло вдвое меньше&nbsp;&mdash; и&nbsp;<strong>головные боли полностью прекратились</strong>.</p>
+  </div>
+
+  <h3>Случай 5. Механическая желтуха&nbsp;&mdash; без операции</h3>
+
+  <p><strong>Мужчина 73&nbsp;лет и&nbsp;женщина 44&nbsp;лет.</strong> Обоим была назначена операция из-за большого количества камней в&nbsp;желчном пузыре и&nbsp;механической желтухи. Камни почти полностью закрыли желчные протоки, кожа и&nbsp;склеры глаз пожелтели.</p>
+
+  <p>Для обоих пациентов операция представляла серьёзный риск для жизни из-за аллергии и&nbsp;гипертонии. С&nbsp;помощью соковой диеты, отваров, очистки кишечника, гомеопатии, лечебной физкультуры и&nbsp;глубокого массажа живота за&nbsp;несколько дней удалось снять проявление желтухи. Через 2&nbsp;месяца конкременты были <strong>безболезненно изгнаны</strong> без хирургического вмешательства.</p>
+
+  <h3>Случай 6. Кожный зуд у&nbsp;ребёнка</h3>
+
+  <p><strong>Мальчик, 12&nbsp;лет.</strong> Нарастающий зуд кожи в&nbsp;течение года&nbsp;&mdash; расчесал кожу до&nbsp;ран и&nbsp;струпьев. Бессонница, нервное истощение. Год лечения у&nbsp;ведущих специалистов классической медицины&nbsp;&mdash; безрезультатно.</p>
+
+  <p>Причина была выявлена <strong>за&nbsp;одну минуту</strong>: печёночный сосальщик, лямблии, глисты. После противопаразитарного лечения через неделю наступило резкое улучшение, зуд полностью исчез. <strong>Через полтора месяца ребёнок был полностью здоров.</strong></p>
+
+  <h3>Случай 7. Эпилепсия&nbsp;&mdash; 20&nbsp;приступов в&nbsp;сутки</h3>
+
+  <p><strong>Пациентка, 23&nbsp;года.</strong> Три года страдала эпилепсией. Накануне обращения постоянно находилась в&nbsp;реанимации&nbsp;&mdash; припадки повторялись более <strong>20&nbsp;раз в&nbsp;сутки</strong>.</p>
+
+  <p>Выявлен полный паразитарный набор: трихинеллы, лямблии, круглые и&nbsp;плоские глисты. После изгнания паразитов, элиминации конкрементов и&nbsp;биоэнергетического лечения через 3&nbsp;месяца пациентка <strong>полностью поправилась</strong>. Ремиссия более 2&nbsp;лет при самостоятельных профилактических курсах каждые 2&ndash;3&nbsp;месяца.</p>
+
+  <hr>
+
+  <h2>Питание по&nbsp;группе крови</h2>
+
+  <p>Анализируя результаты многолетнего опыта, доктор Лисовенко убедился: <strong>здоровье на&nbsp;2/3 зависит от&nbsp;соответствия пищевых продуктов группе крови и&nbsp;типу тела</strong> человека.</p>
+
+  <p>Основу составляет работа американских врачей-натурологов Джеймса и&nbsp;Питера д&rsquo;Адамо, которые 60&nbsp;лет изучали это соответствие. Ключевой фактор&nbsp;&mdash; <strong>лектины</strong>, разнообразные белки пищи, которые при несовместимости с&nbsp;антигеном вашей группы крови вызывают агглютинацию (склеивание эритроцитов), тромбообразование, нарушения сердечно-сосудистой и&nbsp;иммунной систем.</p>
+
+  <blockquote>
+    <p>Адекватное группе крови питание творит чудесное обновление и&nbsp;выздоровление даже &laquo;неизлечимых&raquo; больных.</p>
+  </blockquote>
+
+  <p>Все пищевые продукты делятся на&nbsp;три вида: <strong>&laquo;особо полезные&raquo;</strong>&nbsp;&mdash; им&nbsp;нужно отдать максимальное предпочтение, <strong>&laquo;нейтральные&raquo;</strong>&nbsp;&mdash; употреблять изредка, и&nbsp;продукты, которые нужно <strong>&laquo;избегать&raquo;</strong>, так как их&nbsp;лектины несут опасность.</p>
+
+  <hr>
+
+  <h2>Профилактика</h2>
+
+  <blockquote>
+    <p>Капля профилактики дешевле ведра лекарств.</p>
+  </blockquote>
+
+  <p>Всем здоровым людям рекомендуется периодически очищать организм от&nbsp;шлаков и&nbsp;отработанных веществ. В&nbsp;арсенале доктора Лисовенко&nbsp;&mdash; проверенные натуральные препараты:</p>
+
+  <ul>
+    <li><strong>Чаи Калли и&nbsp;Форчен</strong>&nbsp;&mdash; очищают от&nbsp;токсинов, аллергенов, химикатов, паразитов</li>
+    <li><strong>Корень китайской золотой печати</strong>&nbsp;&mdash; дробит камни, уничтожает паразиты и&nbsp;онкоклетки</li>
+    <li><strong>Лайфстрим</strong>&nbsp;&mdash; очищает сосуды, устраняет гипертонию и&nbsp;аритмию</li>
+    <li><strong>Альфа-20</strong>&nbsp;&mdash; активирует иммунитет</li>
+    <li><strong>Прайм</strong>&nbsp;&mdash; регулирует работу гормональных желёз</li>
+    <li><strong>Корень одуванчика</strong>&nbsp;&mdash; помогает очистить печень и&nbsp;желчный пузырь</li>
+    <li><strong>Метабаланс 44, Спирулина</strong>&nbsp;&mdash; наполняют организм микроэлементами и&nbsp;аминокислотами</li>
+  </ul>
+
+  <h3>Клиническое подтверждение: &laquo;Селекор&raquo;</h3>
+
+  <p>Во&nbsp;врачебной практике <strong>&laquo;Селекор&raquo;</strong> зарекомендовал себя как мощный антиоксидантный и&nbsp;противовоспалительный препарат. Восстанавливая молекулы ферментов, он&nbsp;улучшает обменные процессы и&nbsp;усиливает защитные силы организма.</p>
+
+  <div class="highlight">
+    <p>Сочетанное применение &laquo;Селекора&raquo; с&nbsp;традиционной схемой лечения:</p>
+    <p>На&nbsp;<strong>треть</strong> ускорило лечение гастроэнтерологических больных.</p>
+    <p>На&nbsp;<strong>четверть</strong>&nbsp;&mdash; сердечно-сосудистых, респираторных и&nbsp;неврологических.</p>
+    <p>В&nbsp;<strong>1,5&ndash;2&nbsp;раза</strong> увеличилось время ремиссии.</p>
+  </div>
+
+  <hr>
+
+  <h2>Этапы методологии</h2>
+
+  <p>Как выглядит путь пациента в&nbsp;системной реконструктивной медицине:</p>
+
+  <ul>
+    <li><strong>Системная диагностика</strong>&nbsp;&mdash; МР&nbsp;&laquo;Орион&raquo;, пульсо-карма, иридодиагностика, психосоматическое обследование (30&nbsp;минут вместо нескольких недель в&nbsp;обычной клинике)</li>
+    <li><strong>Выявление первопричин</strong>&nbsp;&mdash; не&nbsp;симптомов, а&nbsp;истинных причин заболевания: паразитарные инвазии, конкременты, токсическая нагрузка</li>
+    <li><strong>Индивидуальный подбор средств</strong>&nbsp;&mdash; фитотерапия, аюрведа, гомеопатия, подобранные строго под конкретного пациента</li>
+    <li><strong>Очищение организма</strong>&nbsp;&mdash; этапное освобождение от&nbsp;конкрементов, паразитов, токсинов</li>
+    <li><strong>Восстановление систем</strong>&nbsp;&mdash; массаж, мануальная терапия, дыхательные практики, биоэнерготерапия</li>
+    <li><strong>Коррекция питания</strong>&nbsp;&mdash; подбор продуктов по&nbsp;группе крови и&nbsp;типу тела</li>
+    <li><strong>Профилактическое сопровождение</strong>&nbsp;&mdash; периодические курсы для поддержания результата</li>
+  </ul>
+
+  <hr>
+
+  <h2>Программа &laquo;Абитуриент&raquo;</h2>
+
+  <p>Для абитуриентов и&nbsp;студентов, испытывающих запредельные физические и&nbsp;психические перегрузки при подготовке к&nbsp;экзаменам, разработана специальная реабилитационная программа:</p>
+
+  <ul>
+    <li>Диагностика &laquo;Орион&raquo;&nbsp;&mdash; все нарушения физического и&nbsp;психического здоровья за&nbsp;30&nbsp;минут</li>
+    <li>Индивидуальная коррекция нарушений</li>
+    <li>Психотренинги и&nbsp;реабилитационные психотехники</li>
+  </ul>
+
+  <div class="highlight">
+    <p>В&nbsp;результате двухнедельной коррекции повышается психологическая устойчивость, <strong>память и&nbsp;усвоение информации увеличиваются в&nbsp;2&ndash;3&nbsp;раза</strong>. Методика не&nbsp;является зомбированием и&nbsp;не&nbsp;использует психотропные средства.</p>
+    <p>Программа утверждена Минздравом и&nbsp;Министерством просвещения&nbsp;РФ, включена в&nbsp;Федеральную Программу оздоровления нации.</p>
+  </div>
+
+  <hr>
+
+  <p style="text-align:center;margin-top:48px;"><strong>Запись на&nbsp;приём: +7&nbsp;(495)&nbsp;761-33-11</strong></p>
+
+</div>
+
+    <div class="cta-bar">
+      <div class="cta-inner">
+        <div>
+          <p class="cta-title">Запись на прием</p>
+          <p class="cta-sub">+7 (495) 761-33-11</p>
+        </div>
+        <a href="../index.html#contacts" class="cta-btn">Записаться</a>
+      </div>
+    </div>
+<footer>
+  <div class="inner">
+    <p>&copy; 2005-2026 Центр доктора Лисовенко</p>
+    <p>Москва, пр. Вернадского, 13 &middot; +7 (495) 761-33-11</p>
+  </div>
+</footer>
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')});},{threshold:0.1});
+document.querySelectorAll('.r').forEach(e=>o.observe(e));
+const pb=document.getElementById('sp');
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;pb.style.width=(window.scrollY/h*100)+'%';},{passive:true});
+</script>
+</body>
+</html>

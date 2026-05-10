@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<title>Без старости | Доктор Лисовенко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root { --black:#0a0a0a; --white:#ffffff; --green:#1B5E3B; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--white);background:var(--black);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);}
+nav .inner{max-width:1080px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;}
+nav a{color:var(--white);text-decoration:none;font-size:13px;font-weight:500;opacity:0.5;transition:opacity 0.2s;}
+nav a:hover{opacity:1;}
+.nav-btn{opacity:1!important;background:var(--green);color:var(--white)!important;padding:6px 16px;border-radius:980px;font-size:13px;}
+
+/* HERO */
+.page-hero{padding:140px 0 80px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.06);}
+.page-hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1.08;margin-bottom:16px;}
+.page-hero .sub{font-size:17px;opacity:0.4;max-width:500px;margin:0 auto;line-height:1.5;}
+.back-link{font-size:13px;color:var(--green);text-decoration:none;font-weight:500;transition:opacity 0.2s;}
+.back-link:hover{opacity:0.7;}
+
+/* CONTENT */
+.content-wrap{max-width:680px;margin:0 auto;padding:64px 24px 80px;}
+.content h2{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:56px 0 20px;color:var(--white);}
+.content h2:first-child{margin-top:0;}
+.content h3{font-size:19px;font-weight:600;margin:40px 0 12px;color:var(--white);}
+.content p{font-size:17px;line-height:1.7;margin-bottom:16px;color:rgba(255,255,255,0.6);}
+.content p a{color:var(--green);text-decoration:none;font-weight:500;}
+.content p a:hover{text-decoration:underline;}
+.content strong{color:var(--white);font-weight:600;}
+.content ul{margin:0 0 20px 0;list-style:none;}
+.content li{font-size:17px;line-height:1.7;margin-bottom:8px;color:rgba(255,255,255,0.6);padding-left:20px;position:relative;}
+.content li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+.content blockquote{border-left:2px solid var(--green);padding:16px 0 16px 24px;margin:32px 0;}
+.content blockquote p{font-style:italic;color:rgba(255,255,255,0.5);margin:0;}
+
+/* HIGHLIGHT BOX */
+.highlight{background:rgba(27,94,59,0.08);border:1px solid rgba(27,94,59,0.15);border-radius:16px;padding:32px;margin:32px 0;}
+.highlight p{color:rgba(255,255,255,0.7);margin-bottom:8px;}
+.highlight p:last-child{margin-bottom:0;}
+
+/* DIVIDER */
+.divider{width:40px;height:2px;background:rgba(255,255,255,0.1);margin:48px 0;}
+
+/* CTA BAR */
+.cta-bar{border-top:1px solid rgba(255,255,255,0.06);padding:40px 24px;}
+.cta-inner{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+.cta-title{font-size:17px;font-weight:600;margin-bottom:4px;}
+.cta-sub{font-size:13px;opacity:0.4;}
+.cta-btn{background:var(--green);color:var(--white);padding:10px 24px;border-radius:980px;text-decoration:none;font-size:15px;font-weight:600;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+/* FOOTER */
+footer{padding:32px 24px;border-top:1px solid rgba(255,255,255,0.06);}
+footer .inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer p{font-size:13px;color:rgba(255,255,255,0.3);}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.r.v{opacity:1;transform:none;}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--green);width:0%;z-index:200;}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-hero { padding: 100px 16px 50px; }
+  .page-hero h1 { font-size: clamp(22px, 5vw, 32px); }
+  .content-wrap { padding: 32px 16px 60px; }
+  .content-wrap h2 { font-size: 20px; margin: 32px 0 12px; }
+  .content-wrap h3 { font-size: 17px; }
+  .content-wrap p, .content-wrap li { font-size: 15px; }
+  .cta-inner { flex-direction: column; gap: 16px; text-align: center; }
+  .cta-btn { width: 100%; text-align: center; display: block; }
+  nav { padding: 0 16px; }
+}
+@media (max-width: 480px) {
+  .page-hero { padding: 90px 16px 40px; }
+  .content-wrap { padding: 24px 16px 48px; }
+  .back-link { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="sp"></div>
+<nav>
+  <div class="inner">
+    <a href="../index.html" style="font-weight:700;font-size:15px;opacity:1;">Др. Лисовенко</a>
+    <a href="../index.html#contacts" class="nav-btn">Записаться</a>
+  </div>
+</nav>
+<div class="page-hero">
+  <div style="max-width:680px;margin:0 auto;padding:0 24px;">
+    <a href="../index.html" class="back-link r">&larr; К направлениям</a>
+    <h1 class="r" style="margin-top:32px;">Без старости</h1>
+    <p class="sub r">Программа омоложения &laquo;Вторая молодость&raquo;</p>
+  </div>
+</div>
+<div class="content-wrap content r">
+
+  <h2>Почему мы стареем</h2>
+  <p>Большинство людей пытается сохранить молодость с помощью косметологов и пластических хирургов. Эти методы на какое-то время помогают поддержать внешнюю &laquo;свежесть&raquo;, но не останавливают процесс старения изнутри. Морщины, дряблость кожи, потеря энергии и сил &mdash; всё это продолжает нарастать, потому что <strong>внешнее старение является отражением внутренних нарушений</strong>.</p>
+  <p>Из восточной медицины известно: каждой морщинке, пятнышку или несовершенству кожи соответствует определённый внутренний орган. Состояние кожи, волос, глаз напрямую зависит от функционального состояния органов и систем организма. Следовательно, истинный источник молодости находится внутри нас.</p>
+
+  <blockquote>
+    <p>Кладезь молодости находится внутри нас. Это даёт мощную безоперационную технологию омоложения, которая работает на клеточном уровне.</p>
+  </blockquote>
+
+  <h2>Программа &laquo;Вторая молодость&raquo;</h2>
+  <p>Центр реконструктивной медицины доктора Лисовенко предлагает уникальную авторскую программу омоложения внешнего и внутреннего.</p>
+
+  <div class="highlight">
+    <p><strong>Гарантированное уменьшение биологического возраста минимум на 3 года в календарный год.</strong></p>
+    <p>Методология защищена патентом, изучалась на животных и растениях, апробирована в доклиническом эксперименте на 100 добровольцах в условиях медицинских центров.</p>
+  </div>
+
+  <p>Впервые в мировой практике группой российских учёных разработана <strong>системная методология уменьшения биологического возраста</strong> человека (ревитализации). Программа включает более 5 методик определения функционально-морфологического состояния и биологического возраста в динамике.</p>
+
+  <h3>Принципиальное отличие от других подходов</h3>
+  <p>Методология направлена на <strong>системную коррекцию всех нарушений</strong> в организме, вызванных неправильным питанием, дыханием, вредными привычками и негативным влиянием окружающей среды. В отличие от косметических процедур, программа работает на всех уровнях: от клеточного до психосоматического.</p>
+  <p>Методология полностью неинвазивна и экологична. Вместо введения экзогенных стволовых клеток программа <strong>стимулирует активность собственных стволовых клеток</strong>, что улучшает обменные процессы и обеспечивает устойчивый омолаживающий эффект.</p>
+
+  <h2>Как работает омоложение на клеточном уровне</h2>
+  <p>Чтобы омолодить организм, необходимо работать с его основной единицей &mdash; клеткой. Процесс включает три ключевых этапа:</p>
+  <ul>
+    <li><strong>Очищение</strong> &mdash; освобождение клеток от токсинов, отходов биохимических реакций, свободных радикалов</li>
+    <li><strong>Насыщение</strong> &mdash; пополнение витаминами, аминокислотами, микроэлементами и структурированной водой</li>
+    <li><strong>Регуляция</strong> &mdash; восстановление взаимодействия между клетками разных органов и тканей</li>
+  </ul>
+  <p>Клетки организма обновляются каждые 12&ndash;28 суток. Поэтому необходимо поддерживать оздоровительный режим на протяжении 5&ndash;10 циклов обновления, чтобы положительная информация передалась новым поколениям клеток. Именно так достигается <strong>устойчивое и реальное омоложение организма</strong>.</p>
+
+  <hr>
+
+  <h2>Этапы программы</h2>
+
+  <h3>1. Диагностика и определение биологического возраста</h3>
+  <p>С помощью клинической и биорезонансной диагностики определяются все первопричины нарушений здоровья. Три независимые методики позволяют точно установить биологический возраст и функциональное состояние сердечно-сосудистой системы. Пациента фотографируют, определяется состояние кожи по семи параметрам.</p>
+
+  <h3>2. Устранение причин старения</h3>
+  <p>Выявляются и устраняются все факторы, ускоряющие старение:</p>
+  <ul>
+    <li>Хронические заболевания внутренних органов</li>
+    <li>Вредные привычки и генетическая предрасположенность</li>
+    <li>Психосоматические программы, унаследованные от родителей или приобретённые в течение жизни</li>
+    <li>Паразитарные, атеросклеротические и токсические нагрузки</li>
+  </ul>
+
+  <h3>3. Коррекция и реабилитация систем организма</h3>
+  <p>Проводится системное очищение организма, восстановление увядающих функций &mdash; пищеварения, иммунитета, гормональной активности, репродуктивной системы. Нормализуется взаиморегуляция органов и систем.</p>
+
+  <h3>4. Активное омоложение</h3>
+  <p>Применяются эксклюзивные экологичные методики, направленные на уменьшение биологического возраста. Нормализуется вес, снижается потеря влаги тканями, восстанавливается полный объём движений в суставах и мышечный тонус.</p>
+
+  <h3>5. Мониторинг и поддержание результата</h3>
+  <p>Регулярный контроль процесса омоложения, своевременная коррекция выявленных нарушений, динамическое наблюдение за биологическим возрастом.</p>
+
+  <hr>
+
+  <h2>Что входит в программу</h2>
+  <p>Доктор Лисовенко собрал воедино оригинальные, безвредные, безоперационные средства и методы, применяемые человечеством тысячелетиями, и адаптировал их к современному человеку. В арсенале программы:</p>
+  <ul>
+    <li><strong>Натуропатические препараты</strong> &mdash; более тысячи отечественных и зарубежных средств растительного, животного и минерального происхождения, сертифицированных в РФ</li>
+    <li><strong>Мануальная коррекция</strong> &mdash; восстановление позвоночника, суставов, мышц, связок, внутренних органов</li>
+    <li><strong>Психосоматическая терапия</strong> &mdash; устранение негативных программ, материализованных в физические и эмоциональные расстройства</li>
+    <li><strong>Психофизические гимнастики</strong> &mdash; йога, цигун, квалитофитнес, тибетские техники омоложения</li>
+    <li><strong>Аппаратное воздействие</strong> &mdash; тренировка костно-мышечной системы, работы внутренних органов и биоритмов</li>
+    <li><strong>Банные процедуры</strong> &mdash; пилинг, мыльный массаж, массаж с целебными маслами и бальзамовыми маслами Аура-Сомы</li>
+    <li><strong>Безоперационная косметология</strong> &mdash; подтяжка-лифтинг лица и тела с помощью натуральных масок и омолаживающих бальзамов</li>
+    <li><strong>Природные методы</strong> &mdash; дельфинотерапия, апитерапия (пчёлы), гирудотерапия (пиявки), иппотерапия (лошади), танатотерапия</li>
+  </ul>
+
+  <div class="highlight">
+    <p><strong>Поездки в места силы:</strong> программа включает организацию поездок в уникальные места планеты и встречи с долгожителями Сибири, Алтая, Китая, Индии, Филиппин и Мексики для получения преемственности опыта сохранения здоровья и молодости.</p>
+  </div>
+
+  <h2>Результаты омоложения</h2>
+  <p>За счёт естественного улучшения кровообращения и состояния внутренних органов разглаживаются морщины, повышается тургор кожи, появляется блеск в глазах. Исправленный позвоночник обеспечивает правильную осанку и внешнюю привлекательность.</p>
+  <p>У участников программы наблюдается:</p>
+  <ul>
+    <li>Возвращение физической и психической силы, бодрости</li>
+    <li>Восстановление потенции и либидо</li>
+    <li>Улучшение состояния кожи, волос и ногтей</li>
+    <li>Возвращение позитивных эмоций, чувства любви и жажды жизни</li>
+    <li>Новое качество жизни и настоящее омоложение тела</li>
+  </ul>
+
+  <blockquote>
+    <p>В чём эксклюзивность нашей программы? В результате. Мы находим и устраняем максимальное количество причин старения на всех пространственно-временных уровнях. Благодаря этому справляемся даже с очень тяжёлыми нарушениями здоровья.</p>
+  </blockquote>
+
+  <hr>
+
+  <h2>Условия участия</h2>
+  <p>Ввиду эксклюзивности услуг, количество участников программы ограничено. Стать участником могут те, кто:</p>
+  <ul>
+    <li>Готов выполнять рекомендации врачей</li>
+    <li>Способен посещать клинику 2&ndash;3 раза в неделю по 2&ndash;4 часа для проведения лечебно-оздоровительных сеансов</li>
+    <li>Осознаёт, что его здоровье и молодость на 80% зависят от собственной вложенности в процесс</li>
+  </ul>
+
+  <div class="highlight">
+    <p><strong>Важно понимать:</strong> ежедневно, в течение минимум часа участник программы должен готовить и принимать натуропатические препараты, очищать организм, правильно дышать, выполнять физические упражнения. Только при полной вовлечённости программа омоложения сработает и поможет повернуть биологическое время вспять.</p>
+  </div>
+
+  <p>Продолжительность курса омоложения подбирается индивидуально.</p>
+
+</div>
+
+    <div class="cta-bar">
+      <div class="cta-inner">
+        <div>
+          <p class="cta-title">Запись на прием</p>
+          <p class="cta-sub">+7 (495) 761-33-11</p>
+        </div>
+        <a href="../index.html#contacts" class="cta-btn">Записаться</a>
+      </div>
+    </div>
+<footer>
+  <div class="inner">
+    <p>&copy; 2005-2026 Центр доктора Лисовенко</p>
+    <p>Москва, пр. Вернадского, 13 &middot; +7 (495) 761-33-11</p>
+  </div>
+</footer>
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')});},{threshold:0.1});
+document.querySelectorAll('.r').forEach(e=>o.observe(e));
+const pb=document.getElementById('sp');
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;pb.style.width=(window.scrollY/h*100)+'%';},{passive:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<title>Технологии омоложения | Доктор Лисовенко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root { --black:#0a0a0a; --white:#ffffff; --green:#1B5E3B; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--white);background:var(--black);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);}
+nav .inner{max-width:1080px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;}
+nav a{color:var(--white);text-decoration:none;font-size:13px;font-weight:500;opacity:0.5;transition:opacity 0.2s;}
+nav a:hover{opacity:1;}
+.nav-btn{opacity:1!important;background:var(--green);color:var(--white)!important;padding:6px 16px;border-radius:980px;font-size:13px;}
+
+/* HERO */
+.page-hero{padding:140px 0 80px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.06);}
+.page-hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1.08;margin-bottom:16px;}
+.page-hero .sub{font-size:17px;opacity:0.4;max-width:500px;margin:0 auto;line-height:1.5;}
+.back-link{font-size:13px;color:var(--green);text-decoration:none;font-weight:500;transition:opacity 0.2s;}
+.back-link:hover{opacity:0.7;}
+
+/* CONTENT */
+.content-wrap{max-width:680px;margin:0 auto;padding:64px 24px 80px;}
+.content h2{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:56px 0 20px;color:var(--white);}
+.content h2:first-child{margin-top:0;}
+.content h3{font-size:19px;font-weight:600;margin:40px 0 12px;color:var(--white);}
+.content p{font-size:17px;line-height:1.7;margin-bottom:16px;color:rgba(255,255,255,0.6);}
+.content p a{color:var(--green);text-decoration:none;font-weight:500;}
+.content p a:hover{text-decoration:underline;}
+.content strong{color:var(--white);font-weight:600;}
+.content ul{margin:0 0 20px 0;list-style:none;}
+.content li{font-size:17px;line-height:1.7;margin-bottom:8px;color:rgba(255,255,255,0.6);padding-left:20px;position:relative;}
+.content li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+.content blockquote{border-left:2px solid var(--green);padding:16px 0 16px 24px;margin:32px 0;}
+.content blockquote p{font-style:italic;color:rgba(255,255,255,0.5);margin:0;}
+
+/* HIGHLIGHT BOX */
+.highlight{background:rgba(27,94,59,0.08);border:1px solid rgba(27,94,59,0.15);border-radius:16px;padding:32px;margin:32px 0;}
+.highlight p{color:rgba(255,255,255,0.7);margin-bottom:8px;}
+.highlight p:last-child{margin-bottom:0;}
+
+/* DIVIDER */
+.divider{width:40px;height:2px;background:rgba(255,255,255,0.1);margin:48px 0;}
+
+/* CTA BAR */
+.cta-bar{border-top:1px solid rgba(255,255,255,0.06);padding:40px 24px;}
+.cta-inner{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+.cta-title{font-size:17px;font-weight:600;margin-bottom:4px;}
+.cta-sub{font-size:13px;opacity:0.4;}
+.cta-btn{background:var(--green);color:var(--white);padding:10px 24px;border-radius:980px;text-decoration:none;font-size:15px;font-weight:600;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+/* FOOTER */
+footer{padding:32px 24px;border-top:1px solid rgba(255,255,255,0.06);}
+footer .inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer p{font-size:13px;color:rgba(255,255,255,0.3);}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.r.v{opacity:1;transform:none;}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--green);width:0%;z-index:200;}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-hero { padding: 100px 16px 50px; }
+  .page-hero h1 { font-size: clamp(22px, 5vw, 32px); }
+  .content-wrap { padding: 32px 16px 60px; }
+  .content-wrap h2 { font-size: 20px; margin: 32px 0 12px; }
+  .content-wrap h3 { font-size: 17px; }
+  .content-wrap p, .content-wrap li { font-size: 15px; }
+  .cta-inner { flex-direction: column; gap: 16px; text-align: center; }
+  .cta-btn { width: 100%; text-align: center; display: block; }
+  nav { padding: 0 16px; }
+}
+@media (max-width: 480px) {
+  .page-hero { padding: 90px 16px 40px; }
+  .content-wrap { padding: 24px 16px 48px; }
+  .back-link { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="sp"></div>
+<nav>
+  <div class="inner">
+    <a href="../index.html" style="font-weight:700;font-size:15px;opacity:1;">Др. Лисовенко</a>
+    <a href="../index.html#contacts" class="nav-btn">Записаться</a>
+  </div>
+</nav>
+<div class="page-hero">
+  <div style="max-width:680px;margin:0 auto;padding:0 24px;">
+    <a href="../index.html" class="back-link r">&larr; К направлениям</a>
+    <h1 class="r" style="margin-top:32px;">Технологии омоложения</h1>
+    <p class="sub r">Безоперационное омоложение внешнее и внутреннее.</p>
+  </div>
+</div>
+<div class="content-wrap content r">
+  <h2>ЦЕНТР ТЕХНОЛОГИИ ОМОЛОЖЕНИЯ: ОМОЛОЖЕНИЕ ВНЕШНЕЕ И ВНУТРЕННЕЕ</h2>
+        <p>Большинство обывателей предпочитает как можно дольше сохранить моложавую внешность с помощью различных технологий омоложения например, пользуются народными средствами, услугами косметологов и пластических хирургов. Такие омолаживающие технологии на какое-то время помогают сохранить былую «свежесть». Но несмотря на все старания появляются морщины, подбородки, лысина, дряблость кожи, обвислый живот и другие части тела. Что ещё сделать? Какие ещё нужны жертвы, чтобы остановить время?</p>
+        <h2>ПОДХОД ЦЕНТРА ТЕХНОЛОГИЙ ОМОЛОЖЕНИЯ</h2>
+        <p>На поставленные выше вопросы в нашем Центре технологий реконструкции и омоложения ответ следующий – радикально поменять отношение, т.е. относиться к своей внешности не потребительски поверхностно, а мудро и конструктивно.</p>
+        <p>В связи с этим, <strong>Центр технологий омоложения</strong> начинает с <a href="bezstarosti.html">омоложения тела изнутри</a>, т.к. от этого зависит молодость внешняя. Из восточной медицины известно, что каждой морщинке, прыщику, пятнышку на коже лица или тела соответствует определённый внутренний орган. То есть от функционально-органического состояния внутренних органов зависит состояние кожи, волос, глаз и наружных органов. И наоборот – состояние нашей внешности отражает состояние внутренних органов и систем. Следовательно, кладезь молодости находится внутри нас, что даёт нам мощную внутреннюю безоперационную технологию омоложения.</p>
+        <h2>ПРОЦЕСС ОМОЛОЖЕНИЯ: ТЕХНОЛОГИЯ</h2>
+        <p>В первую очередь необходимо «омолодить» органы и соответственно – клетки, из которых они сформированы. А чтобы омолодить клетку – нужно освободить её от лишнего (токсины, естественные отходы внутриклеточных биохимических реакций и др.), пополнить необходимым (витамины, аминокислоты, чистая структурированная вода, микроэлементы) и отрегулировать взаимодействие между клетками разных органов и тканей. Затем следует устранить внутренний «сталинизм», что есть аллергия, внутреннюю «анархию» - гипо-, гипертиреоз, полиартрит, дисбактериоз, диабет, атеросклероз, гипертонию и т.д. После достижения определённой согласованности в работе клеток органов и систем необходимо поддерживать такой уровень их взаимодействия от полугода и более, чтобы положительная информация такой технологии омоложения передалась новорожденным клеткам. А рождаются они каждые 12 – 28 суток. Поэтому всё это время, умноженное на 5 – 10 циклов, следует поддерживать условия максимально щадящего пищевого, оздоровительного режима, чтобы не навредить процессу <strong>омоложения организма</strong>. Это обеспечивается активным здоровым образом жизни и применением экологичных натуропатических средств и методов технологии омоложения, описанных в моей монографии « <a href="book.html"><strong>Каноны здоровья</strong></a>». В результате такой истинной любви к себе и своему организму возрастает функциональность организма – при больших нагрузках он не устаёт, ничего не болит, не беспокоит, кроме повышенного либидо, наступает реальное <strong>омоложение организма</strong>.</p>
+        <h2>ОМОЛОЖЕНИЕ ВНЕШНОСТИ</h2>
+        <p>Применяемое нами естественное, <strong>безоперационное омоложение тела</strong> отражается и на внешности. За счёт естественного улучшения кровообращения, состояния внутренних органов и тканей разглаживаются морщины, повышается тургор кожи, появляется «блеск в глазах» и формах. Исправленный нашими усилиями <a href="spina.html">позвоночник</a> обеспечивает правильную осанку и внешнюю привлекательность. Наша технология омоложения включает в себя также применение бани, сауны, натуральных препаратов, элитной лечебной косметики, что позволяет за счёт безоперационной подтяжки кожи получить небывалую внешность и особое самочувствие, дарующее новое качество жизни и настоящее <strong>омоложение тела</strong>!</p>
+        <p><a href="bezstarosti.html">Программа омоложения тела "Вторая молодость"</a></p>
+        <h3>Внимание! Приём в Центре доктора Лисовенко осуществляется только после предварительной записи.</h3>
+        <p><strong>Записаться на приём в Центр технологии омоложения и реконструктивной медицины по телефону:</strong></p>
+        <p><strong>+7 (495) 761-33-11</strong></p>
+        <p>Запись производится по будням с 11-00 до 19-00</p>
+        <p><a href="contacts.html">Адрес Центра и схема проезда >></a></p>
+</div>
+
+    <div class="cta-bar">
+      <div class="cta-inner">
+        <div>
+          <p class="cta-title">Запись на прием</p>
+          <p class="cta-sub">+7 (495) 761-33-11</p>
+        </div>
+        <a href="../index.html#contacts" class="cta-btn">Записаться</a>
+      </div>
+    </div>
+<footer>
+  <div class="inner">
+    <p>&copy; 2005-2026 Центр доктора Лисовенко</p>
+    <p>Москва, пр. Вернадского, 13 &middot; +7 (495) 761-33-11</p>
+  </div>
+</footer>
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')});},{threshold:0.1});
+document.querySelectorAll('.r').forEach(e=>o.observe(e));
+const pb=document.getElementById('sp');
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;pb.style.width=(window.scrollY/h*100)+'%';},{passive:true});
+</script>
+</body>
+</html>

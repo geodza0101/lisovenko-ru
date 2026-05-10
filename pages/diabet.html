@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<title>Сахарный и несахарный диабет | Доктор Лисовенко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root { --black:#0a0a0a; --white:#ffffff; --green:#1B5E3B; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--white);background:var(--black);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);}
+nav .inner{max-width:1080px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;}
+nav a{color:var(--white);text-decoration:none;font-size:13px;font-weight:500;opacity:0.5;transition:opacity 0.2s;}
+nav a:hover{opacity:1;}
+.nav-btn{opacity:1!important;background:var(--green);color:var(--white)!important;padding:6px 16px;border-radius:980px;font-size:13px;}
+
+/* HERO */
+.page-hero{padding:140px 0 80px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.06);}
+.page-hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1.08;margin-bottom:16px;}
+.page-hero .sub{font-size:17px;opacity:0.4;max-width:500px;margin:0 auto;line-height:1.5;}
+.back-link{font-size:13px;color:var(--green);text-decoration:none;font-weight:500;transition:opacity 0.2s;}
+.back-link:hover{opacity:0.7;}
+
+/* CONTENT */
+.content-wrap{max-width:680px;margin:0 auto;padding:64px 24px 80px;}
+.content h2{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:56px 0 20px;color:var(--white);}
+.content h2:first-child{margin-top:0;}
+.content h3{font-size:19px;font-weight:600;margin:40px 0 12px;color:var(--white);}
+.content p{font-size:17px;line-height:1.7;margin-bottom:16px;color:rgba(255,255,255,0.6);}
+.content p a{color:var(--green);text-decoration:none;font-weight:500;}
+.content p a:hover{text-decoration:underline;}
+.content strong{color:var(--white);font-weight:600;}
+.content ul{margin:0 0 20px 0;list-style:none;}
+.content li{font-size:17px;line-height:1.7;margin-bottom:8px;color:rgba(255,255,255,0.6);padding-left:20px;position:relative;}
+.content li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+.content blockquote{border-left:2px solid var(--green);padding:16px 0 16px 24px;margin:32px 0;}
+.content blockquote p{font-style:italic;color:rgba(255,255,255,0.5);margin:0;}
+
+/* HIGHLIGHT BOX */
+.highlight{background:rgba(27,94,59,0.08);border:1px solid rgba(27,94,59,0.15);border-radius:16px;padding:32px;margin:32px 0;}
+.highlight p{color:rgba(255,255,255,0.7);margin-bottom:8px;}
+.highlight p:last-child{margin-bottom:0;}
+
+/* DIVIDER */
+.divider{width:40px;height:2px;background:rgba(255,255,255,0.1);margin:48px 0;}
+
+/* CTA BAR */
+.cta-bar{border-top:1px solid rgba(255,255,255,0.06);padding:40px 24px;}
+.cta-inner{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+.cta-title{font-size:17px;font-weight:600;margin-bottom:4px;}
+.cta-sub{font-size:13px;opacity:0.4;}
+.cta-btn{background:var(--green);color:var(--white);padding:10px 24px;border-radius:980px;text-decoration:none;font-size:15px;font-weight:600;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+/* FOOTER */
+footer{padding:32px 24px;border-top:1px solid rgba(255,255,255,0.06);}
+footer .inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer p{font-size:13px;color:rgba(255,255,255,0.3);}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.r.v{opacity:1;transform:none;}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--green);width:0%;z-index:200;}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-hero { padding: 100px 16px 50px; }
+  .page-hero h1 { font-size: clamp(22px, 5vw, 32px); }
+  .content-wrap { padding: 32px 16px 60px; }
+  .content-wrap h2 { font-size: 20px; margin: 32px 0 12px; }
+  .content-wrap h3 { font-size: 17px; }
+  .content-wrap p, .content-wrap li { font-size: 15px; }
+  .cta-inner { flex-direction: column; gap: 16px; text-align: center; }
+  .cta-btn { width: 100%; text-align: center; display: block; }
+  nav { padding: 0 16px; }
+}
+@media (max-width: 480px) {
+  .page-hero { padding: 90px 16px 40px; }
+  .content-wrap { padding: 24px 16px 48px; }
+  .back-link { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="sp"></div>
+<nav>
+  <div class="inner">
+    <a href="../index.html" style="font-weight:700;font-size:15px;opacity:1;">Др. Лисовенко</a>
+    <a href="../index.html#contacts" class="nav-btn">Записаться</a>
+  </div>
+</nav>
+<div class="page-hero">
+  <div style="max-width:680px;margin:0 auto;padding:0 24px;">
+    <a href="../index.html" class="back-link r">&larr; К направлениям</a>
+    <h1 class="r" style="margin-top:32px;">Сахарный и несахарный диабет</h1>
+    <p class="sub r">Глава из книги «Каноны здоровья».</p>
+  </div>
+</div>
+<div class="content-wrap content r">
+  <h2>САХАРНЫЙ И НЕСАХАРНЫЙ ДИАБЕТ. ГЛАВЫ ИЗ КНИГИ И.Е. ЛИСОВЕНКО "КАНОНЫ ЗДОРОВЬЯ".</h2>
+        <p>Различают сахарный и несахарный диабет. Последний не связан непосредственно с патологией поджелудочной железы — это заболевание психического и гормонального характера, когда в результате дистресса или другой причины нарушается управление нервной системой и внутренними органами из-за чего, как и при сахарном диабете, бывает частое мочеиспускание. С большим количеством мочи из организма выводится много калия, кальция, азота, фосфора, минеральных солей, органических соединений, витаминов, гормонов и др. Из-за обезвоживания наступает сухость слизистых оболочек и кожи, уменьшается количество слюны и пищеварительных соков, что приводит к энергетическому и нервному истощению, еще более усугубляющемуся стрессовыми ситуациями.</p>
+        <p>По данным лабораторных исследований, при несахарном диабете в моче сохраняется сравнительно нормальное количество сахара.Во время лечения в первую очередь нужно коррегировать психику с помощью натуропатических средств и психофизических упражнений. Они помогают быстро пополнить энергетику тела и восстановить психологическую устойчивость к дистрессовым ситуациям. Лучшими натуропатическими средствами являются свежие овощи и фрукты, отвары трав, а также посильная кинезотерапия на свежем воздухе. Из фитотерапевтических средств лучше всего помогает отвар или настойка корня валерианы, шишек хмеля, мяты перечной, мелиссы. Хороши также хвойные ванны. Для улучшения сна можно сделать небольшую подушечку с шишками хмеля, луговым сеном и полынью. Затем с помощью натуропатических методов очистить организм.</p>
+        <p>Сахарный диабет — заболевание более тяжелое, поскольку оно часто наследственное и вызывает тяжелые патологические изменения организма.</p>
+        <p>При этом заболевании наблюдается частое мочеиспускание (полиурия), неутолимая жажда, постоянное чувство голода (из-за этого большинство диабетиков страдает ожирением), слабость, ослабленное зрение, иногда металлический привкус во рту, плохое заживление ран, сухость кожи, сопровождающаяся зудом, иногда непродолжительные сердечные боли, часто не снимаемые обычными сердечными средствами. Мнимые сердечные боли бывают спровоцированы иррадиацией в эту область патологическими сигналами от поджелудочной железы. Наблюдается избыточное количество сахара в крови и моче.</p>
+        <p>При лечении диабета прежде всего не нужно употреблять мясо-молочные продукты и хлеб, из которых образуются слизевые пробки и камни в протоках поджелудочной железы. Они, естественно, препятствуют отхожде-нию пищеварительных соков в 12-перстную кишку, и это приводит к воспалению поджелудочной железы, снижает производство ею инсулина.</p>
+        <p>Поэтому крайне необходима последовательная системная очистка организма, вплоть до фракционного голодания, во время которого необходимо контролировать уровень сахара в крови и инсулинозависимым больным очень внимательно подбирать дозы инсулина.</p>
+        <p>Из диеты нужно исключить сахаро- и крах-малосодержащие продукты. Сахар заменить сахарином, ксилитом, сорбитом или травой стевией, которая слаще сахара в 50 раз. Пищевой рацион должен состоять из овощей, орехов, яиц, несладких фруктов, вареной птицы, отварной рыбы и др. Большую помощь в лечении оказывает корень топинамбура, который нужно есть сырым или в виде салата с другими овощами.</p>
+        <p>Секрецию поджелудочной железы, в норме выделяющей до 1 литра секрета, возбуждают те же раздражители, что и секрецию слюны и соляной кислоты желудка (вид, запах, форма, цвет пищи), а также соответствующие гормоны. Стимуляторами пищеварительной функции поджелудочной железы являются кислоты, овощные соки (чаще разбавленные водой), капуста, лук, жиры, жирные кислоты, вода.</p>
+        <p>Тормозят секрецию сока щелочные минеральные соли, молочная сыворотка. Повреждает поджелудочную железу чрезмерное потребление острых приправ, алкоголя, табачных изделий и т.д. Учитывая все это, нужно подбирать пищевой рацион и натуропатическоё лечение.</p>
+        <p>Немаловажную роль в лечении диабета и заболеваний пищеварительного тракта играют положительные эмоции.</p>
+        <p><a href="book.html">Как купить книгу? >></a></p>
+        <p><a href="bezdiabeta.html">Перейти на страницу курса "БЕЗ ДИАБЕТА" >></a></p>
+</div>
+
+    <div class="cta-bar">
+      <div class="cta-inner">
+        <div>
+          <p class="cta-title">Запись на прием</p>
+          <p class="cta-sub">+7 (495) 761-33-11</p>
+        </div>
+        <a href="../index.html#contacts" class="cta-btn">Записаться</a>
+      </div>
+    </div>
+<footer>
+  <div class="inner">
+    <p>&copy; 2005-2026 Центр доктора Лисовенко</p>
+    <p>Москва, пр. Вернадского, 13 &middot; +7 (495) 761-33-11</p>
+  </div>
+</footer>
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')});},{threshold:0.1});
+document.querySelectorAll('.r').forEach(e=>o.observe(e));
+const pb=document.getElementById('sp');
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;pb.style.width=(window.scrollY/h*100)+'%';},{passive:true});
+</script>
+</body>
+</html>

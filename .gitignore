@@ -1,0 +1,19 @@
+# Vercel
+.vercel
+
+# OS
+.DS_Store
+
+# Editor / tools
+.playwright-mcp/
+
+# Working drafts (not part of the site)
+clean-content.json
+lisovenko-content.md
+doctor-profile.md
+HANDOFF.md
+stitch-generated.html
+index_backup.html
+review-desktop.png
+review-mobile.png
+review-mobile-after.png

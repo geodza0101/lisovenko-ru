@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<title>Без язвы | Доктор Лисовенко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root { --black:#0a0a0a; --white:#ffffff; --green:#1B5E3B; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--white);background:var(--black);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);}
+nav .inner{max-width:1080px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;}
+nav a{color:var(--white);text-decoration:none;font-size:13px;font-weight:500;opacity:0.5;transition:opacity 0.2s;}
+nav a:hover{opacity:1;}
+.nav-btn{opacity:1!important;background:var(--green);color:var(--white)!important;padding:6px 16px;border-radius:980px;font-size:13px;}
+
+/* HERO */
+.page-hero{padding:140px 0 80px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.06);}
+.page-hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1.08;margin-bottom:16px;}
+.page-hero .sub{font-size:17px;opacity:0.4;max-width:500px;margin:0 auto;line-height:1.5;}
+.back-link{font-size:13px;color:var(--green);text-decoration:none;font-weight:500;transition:opacity 0.2s;}
+.back-link:hover{opacity:0.7;}
+
+/* CONTENT */
+.content-wrap{max-width:680px;margin:0 auto;padding:64px 24px 80px;}
+.content h2{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:56px 0 20px;color:var(--white);}
+.content h2:first-child{margin-top:0;}
+.content h3{font-size:19px;font-weight:600;margin:40px 0 12px;color:var(--white);}
+.content p{font-size:17px;line-height:1.7;margin-bottom:16px;color:rgba(255,255,255,0.6);}
+.content p a{color:var(--green);text-decoration:none;font-weight:500;}
+.content p a:hover{text-decoration:underline;}
+.content strong{color:var(--white);font-weight:600;}
+.content ul{margin:0 0 20px 0;list-style:none;}
+.content li{font-size:17px;line-height:1.7;margin-bottom:8px;color:rgba(255,255,255,0.6);padding-left:20px;position:relative;}
+.content li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+.content blockquote{border-left:2px solid var(--green);padding:16px 0 16px 24px;margin:32px 0;}
+.content blockquote p{font-style:italic;color:rgba(255,255,255,0.5);margin:0;}
+
+/* HIGHLIGHT BOX */
+.highlight{background:rgba(27,94,59,0.08);border:1px solid rgba(27,94,59,0.15);border-radius:16px;padding:32px;margin:32px 0;}
+.highlight p{color:rgba(255,255,255,0.7);margin-bottom:8px;}
+.highlight p:last-child{margin-bottom:0;}
+
+/* DIVIDER */
+.divider{width:40px;height:2px;background:rgba(255,255,255,0.1);margin:48px 0;}
+
+/* CTA BAR */
+.cta-bar{border-top:1px solid rgba(255,255,255,0.06);padding:40px 24px;}
+.cta-inner{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+.cta-title{font-size:17px;font-weight:600;margin-bottom:4px;}
+.cta-sub{font-size:13px;opacity:0.4;}
+.cta-btn{background:var(--green);color:var(--white);padding:10px 24px;border-radius:980px;text-decoration:none;font-size:15px;font-weight:600;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+/* FOOTER */
+footer{padding:32px 24px;border-top:1px solid rgba(255,255,255,0.06);}
+footer .inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer p{font-size:13px;color:rgba(255,255,255,0.3);}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.r.v{opacity:1;transform:none;}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--green);width:0%;z-index:200;}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-hero { padding: 100px 16px 50px; }
+  .page-hero h1 { font-size: clamp(22px, 5vw, 32px); }
+  .content-wrap { padding: 32px 16px 60px; }
+  .content-wrap h2 { font-size: 20px; margin: 32px 0 12px; }
+  .content-wrap h3 { font-size: 17px; }
+  .content-wrap p, .content-wrap li { font-size: 15px; }
+  .cta-inner { flex-direction: column; gap: 16px; text-align: center; }
+  .cta-btn { width: 100%; text-align: center; display: block; }
+  nav { padding: 0 16px; }
+}
+@media (max-width: 480px) {
+  .page-hero { padding: 90px 16px 40px; }
+  .content-wrap { padding: 24px 16px 48px; }
+  .back-link { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="sp"></div>
+<nav>
+  <div class="inner">
+    <a href="../index.html" style="font-weight:700;font-size:15px;opacity:1;">Др. Лисовенко</a>
+    <a href="../index.html#contacts" class="nav-btn">Записаться</a>
+  </div>
+</nav>
+<div class="page-hero">
+  <div style="max-width:680px;margin:0 auto;padding:0 24px;">
+    <a href="../index.html" class="back-link r">&larr; К направлениям</a>
+    <h1 class="r" style="margin-top:32px;">Без язвы</h1>
+    <p class="sub r">Полное излечение язвенной болезни без операции и рецидивов</p>
+  </div>
+</div>
+<div class="content-wrap content r">
+
+  <h2>Порочный круг язвенной болезни</h2>
+  <p>Язвенная болезнь желудка и двенадцатиперстной кишки &mdash; одно из самых распространённых заболеваний ЖКТ. Её причинами являются неправильное питание, стрессы и микроорганизмы: лямблии, хеликобактерии, анкилостомы, микоплазмы.</p>
+
+  <h3>Как развивается язва</h3>
+  <p>В результате отрицательных эмоций в организме образуется гормон страха и агрессии &mdash; норадреналин. За ним следуют гистамин и другие биологически активные вещества, вызывающие спазм сосудов, отёк и воспаление в мозге. Это <strong>нарушает работу отдела мозга, управляющего желудком и кишечником</strong>. В органе возникает зона омертвения, которую &laquo;санитары&raquo; &mdash; микроорганизмы &mdash; начинают &laquo;очищать&raquo;. Так на стенке желудка образуется раневая поверхность &mdash; язва.</p>
+
+  <h3>Почему стандартное лечение не работает</h3>
+  <p>Традиционное медикаментозное лечение лишь переводит острую форму в хроническую. На месте язвы образуется <strong>послеязвенный рубец</strong>, при этом сфинктер между желудком и двенадцатиперстной кишкой остаётся открытым. Желчь беспрепятственно попадает в желудок, вызывая:</p>
+  <ul>
+    <li>Боли, изжогу, тошноту и рвоту</li>
+    <li>Газообразование и вздутие живота</li>
+    <li>Нейтрализацию соляной кислоты, что нарушает синтез более 200 ферментов для переваривания пищи</li>
+    <li>Каскадное нарушение всего процесса пищеварения</li>
+  </ul>
+  <p>При любом стрессе, нарушении диеты или нагрузке все симптомы возвращаются. Ограничения усугубляют стресс, который часто &laquo;нейтрализуют&raquo; алкоголем и вредной пищей. Возникает порочный круг, разрушающий здоровье и опасный для жизни.</p>
+
+  <blockquote>
+    <p>По статистике, язвенная болезнь годами и десятилетиями вызывает боли, слабость, импотенцию, депрессию. Больной автоматически платит &laquo;ипотеку&raquo; аптеке &mdash; около ста тысяч рублей в год. А моральные издержки жизни на постной диете не поддаются подсчёту.</p>
+  </blockquote>
+
+  <hr>
+
+  <h2>С какими заболеваниями мы работаем</h2>
+  <ul>
+    <li><strong>Язвенная болезнь желудка и двенадцатиперстной кишки</strong></li>
+    <li>Гастрит</li>
+    <li>Полипоз кишечника</li>
+    <li>Геморрой</li>
+    <li>Колит</li>
+    <li>Дисбактериоз</li>
+  </ul>
+
+  <h2>Наш подход: устранение причин и запуск регенерации</h2>
+  <p>Вместо бесконечного подавления симптомов мы предлагаем <strong>разорвать порочный круг</strong> и избавиться от язвы навсегда. С помощью экологичных, индивидуально подобранных средств природного происхождения устраняются первопричины язвы &mdash; стресс, паразиты, нарушения питания и вредные факторы.</p>
+
+  <div class="highlight">
+    <p><strong>Заживление язв и эрозий желудка и кишечника происходит в течение месяца без образования рубца.</strong></p>
+    <p>Затем с помощью уникальных натуральных препаратов запускаются регенеративные процессы, в результате которых <strong>послеязвенный рубец замещается здоровыми эпителиальными клетками</strong>. Это является уникальным достижением и мировым открытием.</p>
+  </div>
+
+  <h3>Что входит в курс оздоровления</h3>
+  <ul>
+    <li><strong>Системная диагностика</strong> &mdash; выявление всех первопричин заболевания, включая психосоматические</li>
+    <li><strong>Составление оздоровительной программы</strong> &mdash; индивидуальный план на основе диагностики</li>
+    <li><strong>Глубокий массаж живота</strong> &mdash; висцеральная терапия для восстановления работы органов ЖКТ</li>
+    <li><strong>Сеансы психокоррекции</strong> &mdash; устранение стрессовых и психосоматических факторов</li>
+    <li><strong>Натуропатические препараты</strong> &mdash; средства из лекарственных растений, минералов, полиненасыщенных жирных кислот</li>
+    <li><strong>Контроль процесса оздоровления</strong> &mdash; регулярный мониторинг состояния</li>
+  </ul>
+
+  <hr>
+
+  <h2>Результаты лечения</h2>
+  <p>Натуропатические препараты, помимо заживления язвы, оказывают комплексное действие на весь организм:</p>
+  <ul>
+    <li><strong>Устранение первопричин</strong> язвы желудка и двенадцатиперстной кишки</li>
+    <li><strong>Устранение послеязвенного рубца</strong> &mdash; замещение рубцовой ткани здоровым эпителием</li>
+    <li><strong>Восстановление и защита слизистой ЖКТ</strong> от хеликобактерий, токсинов, алкоголя, кислот и других повреждающих факторов</li>
+    <li><strong>Восстановление иммунитета</strong> и ферментативной активности</li>
+    <li><strong>Устранение болевого синдрома</strong>, запоров, газообразования, комплекса неполноценности</li>
+    <li><strong>Значительное улучшение усваиваемости пищи</strong> и общего самочувствия</li>
+    <li><strong>Омоложение</strong> организма как побочный положительный эффект</li>
+  </ul>
+
+  <div class="highlight">
+    <p><strong>Гарантия:</strong> восстановленный иммунитет и ферментативная активность обеспечивают <strong>отсутствие обострений</strong> язвенной болезни даже при нарушении диеты и стрессах.</p>
+  </div>
+
+  <h2>Сроки лечения</h2>
+  <p><strong>Курс оздоровления составляет 3 месяца.</strong> Даже застарелый геморрой полностью излечивается в течение одного-двух месяцев.</p>
+
+  <hr>
+
+  <h2>Для первичного приёма</h2>
+  <p>Необходимо предоставить:</p>
+  <ul>
+    <li>Общий анализ крови</li>
+    <li>Выписку из истории болезни</li>
+    <li>Заключение УЗИ, гастроскопии или рентген-обследования желудка и двенадцатиперстной кишки</li>
+  </ul>
+
+</div>
+
+    <div class="cta-bar">
+      <div class="cta-inner">
+        <div>
+          <p class="cta-title">Запись на прием</p>
+          <p class="cta-sub">+7 (495) 761-33-11</p>
+        </div>
+        <a href="../index.html#contacts" class="cta-btn">Записаться</a>
+      </div>
+    </div>
+<footer>
+  <div class="inner">
+    <p>&copy; 2005-2026 Центр доктора Лисовенко</p>
+    <p>Москва, пр. Вернадского, 13 &middot; +7 (495) 761-33-11</p>
+  </div>
+</footer>
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')});},{threshold:0.1});
+document.querySelectorAll('.r').forEach(e=>o.observe(e));
+const pb=document.getElementById('sp');
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;pb.style.width=(window.scrollY/h*100)+'%';},{passive:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<title>Без аллергии | Доктор Лисовенко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root { --black:#0a0a0a; --white:#ffffff; --green:#1B5E3B; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--white);background:var(--black);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);}
+nav .inner{max-width:1080px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;}
+nav a{color:var(--white);text-decoration:none;font-size:13px;font-weight:500;opacity:0.5;transition:opacity 0.2s;}
+nav a:hover{opacity:1;}
+.nav-btn{opacity:1!important;background:var(--green);color:var(--white)!important;padding:6px 16px;border-radius:980px;font-size:13px;}
+
+/* HERO */
+.page-hero{padding:140px 0 80px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.06);}
+.page-hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1.08;margin-bottom:16px;}
+.page-hero .sub{font-size:17px;opacity:0.4;max-width:500px;margin:0 auto;line-height:1.5;}
+.back-link{font-size:13px;color:var(--green);text-decoration:none;font-weight:500;transition:opacity 0.2s;}
+.back-link:hover{opacity:0.7;}
+
+/* CONTENT */
+.content-wrap{max-width:680px;margin:0 auto;padding:64px 24px 80px;}
+.content h2{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:56px 0 20px;color:var(--white);}
+.content h2:first-child{margin-top:0;}
+.content h3{font-size:19px;font-weight:600;margin:40px 0 12px;color:var(--white);}
+.content p{font-size:17px;line-height:1.7;margin-bottom:16px;color:rgba(255,255,255,0.6);}
+.content p a{color:var(--green);text-decoration:none;font-weight:500;}
+.content p a:hover{text-decoration:underline;}
+.content strong{color:var(--white);font-weight:600;}
+.content ul{margin:0 0 20px 0;list-style:none;}
+.content li{font-size:17px;line-height:1.7;margin-bottom:8px;color:rgba(255,255,255,0.6);padding-left:20px;position:relative;}
+.content li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+.content blockquote{border-left:2px solid var(--green);padding:16px 0 16px 24px;margin:32px 0;}
+.content blockquote p{font-style:italic;color:rgba(255,255,255,0.5);margin:0;}
+
+/* HIGHLIGHT BOX */
+.highlight{background:rgba(27,94,59,0.08);border:1px solid rgba(27,94,59,0.15);border-radius:16px;padding:32px;margin:32px 0;}
+.highlight p{color:rgba(255,255,255,0.7);margin-bottom:8px;}
+.highlight p:last-child{margin-bottom:0;}
+
+/* DIVIDER */
+.divider{width:40px;height:2px;background:rgba(255,255,255,0.1);margin:48px 0;}
+
+/* CTA BAR */
+.cta-bar{border-top:1px solid rgba(255,255,255,0.06);padding:40px 24px;}
+.cta-inner{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+.cta-title{font-size:17px;font-weight:600;margin-bottom:4px;}
+.cta-sub{font-size:13px;opacity:0.4;}
+.cta-btn{background:var(--green);color:var(--white);padding:10px 24px;border-radius:980px;text-decoration:none;font-size:15px;font-weight:600;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+/* FOOTER */
+footer{padding:32px 24px;border-top:1px solid rgba(255,255,255,0.06);}
+footer .inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer p{font-size:13px;color:rgba(255,255,255,0.3);}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.r.v{opacity:1;transform:none;}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--green);width:0%;z-index:200;}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-hero { padding: 100px 16px 50px; }
+  .page-hero h1 { font-size: clamp(22px, 5vw, 32px); }
+  .content-wrap { padding: 32px 16px 60px; }
+  .content-wrap h2 { font-size: 20px; margin: 32px 0 12px; }
+  .content-wrap h3 { font-size: 17px; }
+  .content-wrap p, .content-wrap li { font-size: 15px; }
+  .cta-inner { flex-direction: column; gap: 16px; text-align: center; }
+  .cta-btn { width: 100%; text-align: center; display: block; }
+  nav { padding: 0 16px; }
+}
+@media (max-width: 480px) {
+  .page-hero { padding: 90px 16px 40px; }
+  .content-wrap { padding: 24px 16px 48px; }
+  .back-link { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="sp"></div>
+<nav>
+  <div class="inner">
+    <a href="../index.html" style="font-weight:700;font-size:15px;opacity:1;">Др. Лисовенко</a>
+    <a href="../index.html#contacts" class="nav-btn">Записаться</a>
+  </div>
+</nav>
+<div class="page-hero">
+  <div style="max-width:680px;margin:0 auto;padding:0 24px;">
+    <a href="../index.html" class="back-link r">&larr; К направлениям</a>
+    <h1 class="r" style="margin-top:32px;">Без аллергии</h1>
+    <p class="sub r">Устранение первопричин аллергии и восстановление иммунитета</p>
+  </div>
+</div>
+<div class="content-wrap content r">
+
+  <h2>Аллергия &mdash; это иммунная &laquo;гражданская война&raquo;</h2>
+  <p>Любые аллергические заболевания &mdash; астма, ринит, поллиноз, крапивница, отёк Квинке, контактный дерматит &mdash; являются следствием <strong>неправильной реакции собственного иммунитета</strong>. Иммунные комплексы начинают бороться не только с чужеродными аллергенами, но и с собственным организмом.</p>
+  <p>По сути, аллергия &mdash; это яркий пример внутренней тирании, когда защитные системы организма направляют силу против самого себя. Это своего рода иммунное &laquo;самоубийство&raquo;, которое обычная медицина пытается сдержать, но не может остановить.</p>
+
+  <h2>С какими видами аллергии мы работаем</h2>
+  <ul>
+    <li><strong>Поллиноз</strong> &mdash; сезонная аллергия на пыльцу растений</li>
+    <li><strong>Бронхиальная астма</strong> &mdash; хроническое воспаление дыхательных путей</li>
+    <li><strong>Крапивница</strong> &mdash; острые аллергические кожные реакции</li>
+    <li><strong>Контактный дерматит</strong> &mdash; реакция кожи на прямой контакт с аллергенами</li>
+    <li><strong>Отёк Квинке</strong> &mdash; острый ангионевротический отёк</li>
+    <li><strong>Аллергический ринит</strong> &mdash; хроническая заложенность и выделения из носа</li>
+  </ul>
+
+  <hr>
+
+  <h2>Почему стандартное лечение &mdash; тупик</h2>
+  <p>Вековая практика борьбы с аллергенами доказала свою несостоятельность. Спецвакцины, гомеопатические дозы аллергенов, антигистаминные, противозудовые и противовоспалительные средства &mdash; <strong>всё это оказывает лишь временный эффект</strong> и часто вызывает аллергию уже на сами лекарства.</p>
+
+  <blockquote>
+    <p>Аллергены и борьба с ними &mdash; тупиковое направление. Несмотря на интенсивное лечение, аллергенов у пациента обнаруживают каждый раз всё больше и больше. Мы не гоняемся с &laquo;медикаментозной дубиной&raquo; за аллергенами или синдромами. Они всего лишь &laquo;стрелочники&raquo;.</p>
+  </blockquote>
+
+  <p>Симптоматическое лечение не затрагивает корень проблемы. Поэтому аллергия с годами только усугубляется, к ней добавляются новые формы реакций, расширяется список &laquo;запрещённых&raquo; продуктов, сезонов и ситуаций.</p>
+
+  <h2>Наш подход: найти и устранить первопричину</h2>
+  <p>В отличие от стандартной аллергологии, мы не боремся с симптомами и аллергенами. <strong>Мы находим первопричину иммунного конфликта и быстро её устраняем.</strong></p>
+
+  <div class="highlight">
+    <p><strong>Положительный (бесприступный) эффект наступает уже через неделю</strong> после начала оздоровления. Полное восстановление иммунологических реакций происходит в течение нескольких месяцев.</p>
+  </div>
+
+  <h3>Где кроется причина</h3>
+  <p>Часто причина аллергии находится в подсознании. Это могут быть глубинные психосоматические программы, связанные с внутренним конфликтом, подавлением эмоций, нарушением взаимоотношений с окружающими. Бывают и другие причины &mdash; паразитарные поражения, нарушения обмена веществ, хронические заболевания внутренних органов.</p>
+  <p>После объёмного системного обследования выявляются <strong>индивидуальные причины</strong> и проводится правильное оздоровление натуральными, экологичными средствами и методами. Такой подход всегда индивидуален &mdash; общих схем не существует.</p>
+
+  <hr>
+
+  <h2>Что входит в программу оздоровления</h2>
+  <ul>
+    <li><strong>Системная диагностика</strong> &mdash; выявление всех первопричин нарушения иммунного ответа, включая скрытые инфекции и психосоматические факторы</li>
+    <li><strong>Составление индивидуальной оздоровительной программы</strong> &mdash; персональный план, учитывающий все особенности конкретного пациента</li>
+    <li><strong>Глубокий массаж живота</strong> &mdash; висцеральная терапия, восстанавливающая работу органов, влияющих на иммунитет</li>
+    <li><strong>Сеансы психокоррекции</strong> &mdash; работа с подсознательными программами, провоцирующими аллергические реакции</li>
+    <li><strong>Натуропатические препараты</strong> &mdash; экологичные средства природного происхождения для восстановления иммунного баланса</li>
+    <li><strong>Контроль процесса оздоровления</strong> &mdash; регулярный мониторинг и коррекция программы</li>
+  </ul>
+
+  <h2>Результаты: не только избавление от аллергии</h2>
+  <p>Экологичное устранение первопричин аллергии замедленного и немедленного типа приводит к <strong>восстановлению нормального иммунитета</strong>. Но на этом результаты не заканчиваются.</p>
+  <p>Помимо устранения аллергии, в процессе оздоровления:</p>
+  <ul>
+    <li>Улучшаются обменные процессы всего организма</li>
+    <li>Устраняются сопутствующие заболевания</li>
+    <li>Наступает общее оздоровление</li>
+    <li>Происходит естественное омоложение</li>
+    <li>Восстанавливается жизненная энергия и эмоциональный фон</li>
+  </ul>
+
+  <div class="highlight">
+    <p><strong>Курс оздоровления составляет 3 месяца.</strong> Мы применяем только индивидуальные, творческие программы &mdash; потому что каждый случай аллергии уникален и требует персонального подхода.</p>
+  </div>
+
+  <hr>
+
+  <h2>Для первичного приёма</h2>
+  <p>Необходимо предоставить:</p>
+  <ul>
+    <li>Общий анализ крови</li>
+    <li>Выписку из истории болезни</li>
+    <li>Заключение УЗИ органов ЖКТ или гастроскопии</li>
+  </ul>
+
+</div>
+
+    <div class="cta-bar">
+      <div class="cta-inner">
+        <div>
+          <p class="cta-title">Запись на прием</p>
+          <p class="cta-sub">+7 (495) 761-33-11</p>
+        </div>
+        <a href="../index.html#contacts" class="cta-btn">Записаться</a>
+      </div>
+    </div>
+<footer>
+  <div class="inner">
+    <p>&copy; 2005-2026 Центр доктора Лисовенко</p>
+    <p>Москва, пр. Вернадского, 13 &middot; +7 (495) 761-33-11</p>
+  </div>
+</footer>
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')});},{threshold:0.1});
+document.querySelectorAll('.r').forEach(e=>o.observe(e));
+const pb=document.getElementById('sp');
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;pb.style.width=(window.scrollY/h*100)+'%';},{passive:true});
+</script>
+</body>
+</html>
